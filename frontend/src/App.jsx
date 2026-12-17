@@ -271,7 +271,7 @@ export default function App() {
         </Routes>
       </main>
 
-      <Footer />
+      <Footer cartCount={totalCartCount} />
     </div>
   );
 }

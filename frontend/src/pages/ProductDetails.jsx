@@ -36,8 +36,8 @@ export default function ProductDetails({ onAddToCart, onToggleWishlist, wishlist
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '100px 20px', fontSize: '1.2rem', color: '#666' }}>
-        <div style={{ display: 'inline-block', width: '36px', height: '36px', border: '4px solid #eee', borderTopColor: '#0070f3', borderRadius: '50%', animation: 'spin 1s linear infinite', marginBottom: '12px' }}></div>
+      <div className="page-loading-state">
+        <div className="spinner"></div>
         <div>Loading footwear details...</div>
       </div>
     );
@@ -45,10 +45,10 @@ export default function ProductDetails({ onAddToCart, onToggleWishlist, wishlist
 
   if (!product) {
     return (
-      <div style={{ textAlign: 'center', padding: '80px 20px', maxWidth: '600px', margin: '40px auto', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
-        <h2 style={{ fontSize: '1.8rem', color: '#111' }}>Product Not Found</h2>
-        <p style={{ margin: '16px 0', color: '#666' }}>The product you are looking for is currently unavailable or does not exist.</p>
-        <Link to="/" style={{ display: 'inline-block', padding: '12px 24px', backgroundColor: '#0070f3', color: '#fff', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold' }}>
+      <div className="page-empty-card">
+        <h2>Product Not Found</h2>
+        <p>The product you are looking for is currently unavailable or does not exist.</p>
+        <Link to="/" className="btn-primary-link">
           Back to Home
         </Link>
       </div>
@@ -65,51 +65,43 @@ export default function ProductDetails({ onAddToCart, onToggleWishlist, wishlist
   };
 
   return (
-    <div style={{ maxWidth: '1100px', margin: '40px auto', padding: '0 20px', minHeight: '75vh' }}>
+    <div className="product-details-page">
       <button
+        type="button"
         onClick={() => navigate(-1)}
-        style={{ marginBottom: '20px', background: 'none', border: 'none', color: '#0070f3', cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold' }}
+        className="back-nav-btn"
       >
         &larr; Back
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px', background: '#fff', padding: '30px', borderRadius: '16px', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
-        <div style={{ textAlign: 'center' }}>
+      <div className="product-details-card">
+        <div className="product-details-media">
           <img
             src={imgSrc}
             alt={product.name}
             onError={(e) => { e.target.onerror = null; e.target.src = '/images/banners/mens one.webp'; }}
-            style={{ width: '100%', borderRadius: '12px', objectFit: 'cover', maxHeight: '450px', backgroundColor: '#f8f9fa' }}
           />
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <div className="product-details-body">
           <div>
-            <span style={{ fontSize: '0.85rem', color: '#0070f3', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '1px' }}>
+            <span className="product-details-category">
               {product.category} Footwear
             </span>
-            <h1 style={{ fontSize: '2rem', margin: '8px 0 12px', color: '#111' }}>{product.name}</h1>
-            <p style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#0070f3', marginBottom: '20px' }}>₹{product.price}</p>
-            <p style={{ fontSize: '1rem', color: '#555', lineHeight: '1.6', marginBottom: '24px' }}>{product.description}</p>
+            <h1 className="product-details-title">{product.name}</h1>
+            <p className="product-details-price">₹{product.price}</p>
+            <p className="product-details-desc">{product.description}</p>
 
             {/* Size Selector */}
-            <div style={{ marginBottom: '24px' }}>
-              <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '8px' }}>Select Size (UK):</label>
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="product-option-group">
+              <label className="product-option-label">Select Size (UK):</label>
+              <div className="size-selector-grid">
                 {['6', '7', '8', '9', '10', '11'].map(size => (
                   <button
+                    type="button"
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '8px',
-                      border: selectedSize === size ? '2px solid #0070f3' : '1px solid #ddd',
-                      backgroundColor: selectedSize === size ? '#0070f3' : '#fff',
-                      color: selectedSize === size ? '#fff' : '#333',
-                      fontWeight: 'bold',
-                      cursor: 'pointer'
-                    }}
+                    className={`size-option-btn ${selectedSize === size ? 'active' : ''}`}
                   >
                     {size}
                   </button>
@@ -118,19 +110,23 @@ export default function ProductDetails({ onAddToCart, onToggleWishlist, wishlist
             </div>
 
             {/* Quantity */}
-            <div style={{ marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <label style={{ fontWeight: 'bold' }}>Quantity:</label>
-              <div style={{ display: 'flex', alignItems: 'center', border: '1px solid #ddd', borderRadius: '6px', overflow: 'hidden' }}>
+            <div className="product-qty-row">
+              <label className="product-option-label">Quantity:</label>
+              <div className="cart-qty-stepper">
                 <button
+                  type="button"
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  style={{ padding: '6px 14px', border: 'none', background: '#f5f5f5', cursor: 'pointer', fontSize: '1.2rem' }}
+                  className="cart-qty-btn"
+                  aria-label="Decrease quantity"
                 >
                   -
                 </button>
-                <span style={{ padding: '6px 16px', fontWeight: 'bold' }}>{quantity}</span>
+                <span className="cart-qty-val">{quantity}</span>
                 <button
+                  type="button"
                   onClick={() => setQuantity(quantity + 1)}
-                  style={{ padding: '6px 14px', border: 'none', background: '#f5f5f5', cursor: 'pointer', fontSize: '1.2rem' }}
+                  className="cart-qty-btn"
+                  aria-label="Increase quantity"
                 >
                   +
                 </button>
@@ -139,22 +135,25 @@ export default function ProductDetails({ onAddToCart, onToggleWishlist, wishlist
           </div>
 
           {addedMessage && (
-            <div style={{ padding: '12px', backgroundColor: '#e6f4ea', color: '#137333', borderRadius: '8px', marginBottom: '16px', fontWeight: 'bold' }}>
+            <div className="added-cart-banner">
               {addedMessage}
             </div>
           )}
 
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div className="product-details-actions">
             <button
+              type="button"
               onClick={handleAddToCart}
-              style={{ flex: 1, padding: '14px', backgroundColor: '#0070f3', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 'bold', fontSize: '1.1rem', cursor: 'pointer' }}
+              className="product-add-btn"
             >
               Add to Cart
             </button>
             <button
+              type="button"
               onClick={() => onToggleWishlist(product)}
-              style={{ padding: '14px 20px', backgroundColor: '#fff', border: '1px solid #ddd', borderRadius: '8px', cursor: 'pointer', fontSize: '1.2rem' }}
+              className="product-wish-btn"
               title={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+              aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
             >
               {isWishlisted ? '❤️' : '🤍'}
             </button>

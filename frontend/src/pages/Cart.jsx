@@ -19,11 +19,11 @@ export default function Cart({ cartItems, onUpdateQuantity, onRemoveItem, onClea
 
   if (orderPlaced) {
     return (
-      <div style={{ maxWidth: '600px', margin: '60px auto', padding: '40px 20px', textAlign: 'center', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 16px rgba(0,0,0,0.08)' }}>
-        <span style={{ fontSize: '4rem' }}>🎉</span>
-        <h2 style={{ margin: '16px 0 8px', color: '#111' }}>Order Placed Successfully!</h2>
-        <p style={{ color: '#666', marginBottom: '24px' }}>Thank you for shopping with Foot Mart. Your footwear order has been confirmed.</p>
-        <Link to="/" style={{ padding: '12px 24px', backgroundColor: '#0070f3', color: '#fff', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold' }}>
+      <div className="page-empty-card">
+        <span style={{ fontSize: '3.5rem' }}>🎉</span>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for shopping with Foot Mart. Your footwear order has been confirmed.</p>
+        <Link to="/" className="btn-primary-link">
           Continue Shopping
         </Link>
       </div>

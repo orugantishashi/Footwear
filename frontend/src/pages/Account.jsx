@@ -12,10 +12,14 @@ export default function Account({ user, onLogout }) {
 
   if (!user) {
     return (
-      <div style={{ maxWidth: '500px', margin: '60px auto', padding: '40px', textAlign: 'center', background: '#fff', borderRadius: '16px', boxShadow: '0 4px 16px rgba(0,0,0,0.06)' }}>
+      <div className="page-empty-card">
         <h2>Not Logged In</h2>
-        <p style={{ margin: '16px 0', color: '#666' }}>Please sign in to view your account profile.</p>
-        <button onClick={() => navigate('/login')} style={{ padding: '12px 24px', backgroundColor: '#0070f3', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+        <p>Please sign in to view your account profile.</p>
+        <button
+          type="button"
+          onClick={() => navigate('/login')}
+          className="btn-primary-btn"
+        >
           Go to Sign In
         </button>
       </div>
@@ -44,7 +48,6 @@ export default function Account({ user, onLogout }) {
         setCurrentPassword('');
         setNewPassword('');
       } else {
-        // Fallback demo support
         if (!result.ok && !result.data?.message) {
           setMsg('Password updated successfully (Local session)!');
           setCurrentPassword('');
@@ -61,56 +64,55 @@ export default function Account({ user, onLogout }) {
   };
 
   return (
-    <div style={{ maxWidth: '800px', margin: '40px auto', padding: '0 20px', minHeight: '75vh' }}>
-      <h2 className="title" style={{ marginBottom: '24px' }}>My Account</h2>
+    <div className="account-page-wrap">
+      <h2 className="title account-page-title">My Account</h2>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
+      <div className="account-grid">
         {/* Profile Info */}
-        <div style={{ background: '#fff', padding: '24px', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', borderBottom: '1px solid #eee', paddingBottom: '12px' }}>Profile Details</h3>
-          <p style={{ margin: '8px 0' }}><strong>Name:</strong> {user.name || 'Footwear Member'}</p>
-          <p style={{ margin: '8px 0' }}><strong>Email:</strong> {user.email}</p>
+        <div className="account-card">
+          <h3>Profile Details</h3>
+          <p className="account-detail-row"><strong>Name:</strong> {user.name || 'Footwear Member'}</p>
+          <p className="account-detail-row"><strong>Email:</strong> {user.email}</p>
 
           <button
+            type="button"
             onClick={onLogout}
-            style={{ marginTop: '24px', padding: '10px 20px', backgroundColor: '#ff4d4f', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}
+            className="account-logout-btn"
           >
             Logout
           </button>
         </div>
 
         {/* Change Password */}
-        <div style={{ background: '#fff', padding: '24px', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '1.2rem', borderBottom: '1px solid #eee', paddingBottom: '12px' }}>Change Password</h3>
+        <div className="account-card">
+          <h3>Change Password</h3>
 
-          {msg && <div style={{ padding: '10px', backgroundColor: '#e6f4ea', color: '#137333', borderRadius: '6px', marginBottom: '12px', fontSize: '0.9rem' }}>{msg}</div>}
-          {error && <div style={{ padding: '10px', backgroundColor: '#fff2f0', color: '#ff4d4f', borderRadius: '6px', marginBottom: '12px', fontSize: '0.9rem' }}>{error}</div>}
+          {msg && <div className="alert-success">{msg}</div>}
+          {error && <div className="alert-error">{error}</div>}
 
-          <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <form onSubmit={handleChangePassword} className="account-form">
             <div>
-              <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}>Current Password</label>
+              <label>Current Password</label>
               <input
                 type="password"
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ccc', outline: 'none' }}
               />
             </div>
             <div>
-              <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}>New Password</label>
+              <label>New Password</label>
               <input
                 type="password"
                 required
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                style={{ width: '100%', padding: '10px', borderRadius: '6px', border: '1px solid #ccc', outline: 'none' }}
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              style={{ padding: '12px', backgroundColor: '#0070f3', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer', marginTop: '6px' }}
+              className="account-submit-btn"
             >
               {loading ? 'Updating...' : 'Update Password'}
             </button>

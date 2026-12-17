@@ -19,134 +19,278 @@ export default function Navbar({ cartCount, user, onLogout }) {
     e.preventDefault();
     if (searchTerm.trim()) {
       navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}${isAiMode ? '&ai=true' : ''}`);
+      setMobileMenuOpen(false);
     }
   };
 
   return (
-    <nav className="navbar">
-      <Link to="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
-        <img 
-          src="/images/banners/app logo.svg" 
-          alt="Foot Mart" 
-          className="nav-logo" 
-          onError={(e) => {
-            e.target.onerror = null;
-            // Fallback to text logo if svg fails
-            e.target.style.display = 'none';
-          }}
-        />
-        <span style={{ fontSize: '1.4rem', fontWeight: '900', letterSpacing: '-0.5px', color: '#111', marginLeft: '6px' }}>
-          FOOT<span style={{ color: '#0070f3' }}>MART</span>
-        </span>
-      </Link>
-
-      <div className="nav-content" id="nav-content">
-        <ul id="nav-links" style={{ display: 'flex', alignItems: 'center', gap: '20px', listStyle: 'none', margin: 0, padding: 0 }}>
-          <li>
-            <Link to="/" className={location.pathname === '/' ? 'active' : ''} style={{ fontWeight: '600', color: location.pathname === '/' ? '#0070f3' : '#333' }}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/men" className={location.pathname === '/men' ? 'active' : ''} style={{ fontWeight: '600', color: location.pathname === '/men' ? '#0070f3' : '#333' }}>
-              Men
-            </Link>
-          </li>
-          <li>
-            <Link to="/women" className={location.pathname === '/women' ? 'active' : ''} style={{ fontWeight: '600', color: location.pathname === '/women' ? '#0070f3' : '#333' }}>
-              Women
-            </Link>
-          </li>
-          <li>
-            <Link to="/kids" className={location.pathname === '/kids' ? 'active' : ''} style={{ fontWeight: '600', color: location.pathname === '/kids' ? '#0070f3' : '#333' }}>
-              Kids
-            </Link>
-          </li>
-        </ul>
-      </div>
-
-      <form id="nav-search-form" className="nav-search" onSubmit={handleSearchSubmit} autoComplete="off" style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: '1', maxWidth: '420px', margin: '0 16px' }}>
-        <button
-          type="button"
-          onClick={() => setIsAiMode(!isAiMode)}
-          style={{
-            padding: '6px 10px',
-            borderRadius: '20px',
-            border: isAiMode ? '1px solid #7c3aed' : '1px solid #ccc',
-            background: isAiMode ? 'linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)' : '#f3f4f6',
-            color: isAiMode ? '#fff' : '#4b5563',
-            fontSize: '0.8rem',
-            fontWeight: 'bold',
-            cursor: 'pointer',
-            whiteSpace: 'nowrap',
-            transition: 'all 0.2s ease'
-          }}
-          title={isAiMode ? "AI Search active (Natural Language)" : "Normal Search active"}
-        >
-          {isAiMode ? '✨ AI Search' : '🔍 Normal'}
-        </button>
-
-        <input
-          type="search"
-          id="nav-search-input"
-          placeholder={isAiMode ? "e.g. 'Running shoes under 2000'..." : "Search footwear..."}
-          aria-label="Search shoes"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          style={{ flex: 1, padding: '8px 12px', borderRadius: '20px', border: '1px solid #ddd', outline: 'none' }}
-        />
-        <button type="submit" style={{ padding: '8px 14px', borderRadius: '20px', background: '#0070f3', color: '#fff', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>
-          Search
-        </button>
-      </form>
-
-      {/* Nav Icons (Wishlist / Cart) */}
-      <div className="nav-icons" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <Link to="/wishlist" className="nav-icon" aria-label="Wishlist" title="Wishlist" style={{ color: '#333', fontSize: '1.2rem', textDecoration: 'none' }}>
-          ❤️
-        </Link>
-        <Link to="/cart" className="nav-icon" aria-label="Cart" style={{ position: 'relative', display: 'flex', alignItems: 'center', color: '#333', textDecoration: 'none' }}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          <span id="cart-count" className="badge" style={{ position: 'absolute', top: '-8px', right: '-10px', background: '#0070f3', color: '#fff', borderRadius: '50%', padding: '2px 6px', fontSize: '0.75rem', fontWeight: 'bold' }}>
-            {cartCount || 0}
-          </span>
-        </Link>
-      </div>
-
-      {!user ? (
-        <div id="auth-buttons" className="auth-buttons" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: '12px' }}>
-          <Link to="/login" className="sign-in-link" style={{ padding: '8px 14px', color: '#333', textDecoration: 'none', fontWeight: '600' }}>
-            Sign In
+    <header className="navbar-wrapper">
+      <nav className="navbar">
+        <div className="nav-top-row">
+          <Link to="/" className="nav-brand">
+            <img
+              src="/images/banners/app logo.svg"
+              alt="Foot Mart"
+              className="nav-logo"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.style.display = 'none';
+              }}
+            />
+            <span className="nav-brand-text">
+              FOOT<span className="nav-brand-accent">MART</span>
+            </span>
           </Link>
-          <button className="sign-up-btn" onClick={() => navigate('/login?mode=register')} style={{ padding: '8px 16px', backgroundColor: '#0070f3', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
-            Sign Up
-          </button>
-        </div>
-      ) : (
-        <div id="profile" style={{ position: 'relative', marginLeft: '12px' }}>
-          <button 
-            id="profile-btn" 
-            onClick={() => setShowProfileMenu(!showProfileMenu)}
-            style={{ background: 'none', border: 'none', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', padding: '6px 10px', borderRadius: '6px', backgroundColor: '#f0f2f5' }}
-          >
-            👤 {user.name ? user.name.split(' ')[0] : 'Account'} ▾
-          </button>
 
-          {showProfileMenu && (
-            <div id="profile-menu" className="profile-menu" style={{ display: 'block', position: 'absolute', right: 0, top: '120%', background: '#fff', boxShadow: '0 4px 16px rgba(0,0,0,0.15)', borderRadius: '8px', padding: '12px', zIndex: 1000, minWidth: '170px', border: '1px solid #eee' }}>
-              <p id="profile-name" style={{ fontWeight: 'bold', margin: '0 0 8px 0', fontSize: '0.9rem', color: '#111', borderBottom: '1px solid #eee', paddingBottom: '6px' }}>{user.name || user.email}</p>
-              <button onClick={() => { navigate('/account'); setShowProfileMenu(false); }} style={{ display: 'block', width: '100%', textAlign: 'left', margin: '4px 0', padding: '6px 8px', background: 'none', border: 'none', cursor: 'pointer', borderRadius: '4px', fontSize: '0.9rem' }}>Account Details</button>
-              <button onClick={() => { navigate('/wishlist'); setShowProfileMenu(false); }} style={{ display: 'block', width: '100%', textAlign: 'left', margin: '4px 0', padding: '6px 8px', background: 'none', border: 'none', cursor: 'pointer', borderRadius: '4px', fontSize: '0.9rem' }}>My Wishlist</button>
-              <button onClick={() => { onLogout(); setShowProfileMenu(false); }} style={{ display: 'block', width: '100%', textAlign: 'left', margin: '4px 0', padding: '6px 8px', background: 'none', border: 'none', cursor: 'pointer', borderRadius: '4px', fontSize: '0.9rem', color: '#ff4d4f', fontWeight: 'bold' }}>Logout</button>
+          <div className="nav-content" id="nav-content">
+            <ul id="nav-links">
+              <li>
+                <Link to="/" className={location.pathname === '/' ? 'active' : ''}>
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/men" className={location.pathname === '/men' ? 'active' : ''}>
+                  Men
+                </Link>
+              </li>
+              <li>
+                <Link to="/women" className={location.pathname === '/women' ? 'active' : ''}>
+                  Women
+                </Link>
+              </li>
+              <li>
+                <Link to="/kids" className={location.pathname === '/kids' ? 'active' : ''}>
+                  Kids
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <form
+            id="nav-search-form"
+            className="nav-search nav-search-desktop"
+            onSubmit={handleSearchSubmit}
+            autoComplete="off"
+          >
+            <button
+              type="button"
+              className={`ai-mode-btn ${isAiMode ? 'active' : ''}`}
+              onClick={() => setIsAiMode(!isAiMode)}
+              title={isAiMode ? 'AI Search active (Natural Language)' : 'Normal Search active'}
+            >
+              {isAiMode ? '✨ AI' : '🔍'}
+            </button>
+
+            <input
+              type="search"
+              id="nav-search-input"
+              placeholder={isAiMode ? "e.g. 'Running shoes under 2000'..." : 'Search footwear...'}
+              aria-label="Search shoes"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <button type="submit" className="nav-search-submit">
+              Search
+            </button>
+          </form>
+
+          <div className="nav-right-group">
+            {/* Nav Icons (Wishlist / Cart) */}
+            <div className="nav-icons">
+              <Link to="/wishlist" className="nav-icon" aria-label="Wishlist" title="Wishlist">
+                ❤️
+              </Link>
+              <Link to="/cart" className="nav-icon" aria-label="Cart">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="cart-count" className="badge">
+                  {cartCount || 0}
+                </span>
+              </Link>
             </div>
-          )}
+
+            {!user ? (
+              <div id="auth-buttons" className="auth-buttons">
+                <Link to="/login" className="sign-in-link">
+                  Sign In
+                </Link>
+                <button
+                  type="button"
+                  className="sign-up-btn"
+                  onClick={() => navigate('/login?mode=register')}
+                >
+                  Sign Up
+                </button>
+              </div>
+            ) : (
+              <div id="profile" className="nav-profile-wrap">
+                <button
+                  type="button"
+                  id="profile-btn"
+                  onClick={() => setShowProfileMenu(!showProfileMenu)}
+                >
+                  👤 <span className="profile-name-short">{user.name ? user.name.split(' ')[0] : 'Account'}</span> ▾
+                </button>
+
+                {showProfileMenu && (
+                  <div id="profile-menu" className="profile-menu">
+                    <p id="profile-name">{user.name || user.email}</p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigate('/account');
+                        setShowProfileMenu(false);
+                      }}
+                    >
+                      Account Details
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigate('/wishlist');
+                        setShowProfileMenu(false);
+                      }}
+                    >
+                      My Wishlist
+                    </button>
+                    <button
+                      type="button"
+                      className="profile-logout-btn"
+                      onClick={() => {
+                        onLogout();
+                        setShowProfileMenu(false);
+                      }}
+                    >
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? '✕' : '☰'}
+            </button>
+          </div>
         </div>
-      )}
-    </nav>
+
+        {/* Mobile Search Bar Row */}
+        <form
+          className="nav-search nav-search-mobile"
+          onSubmit={handleSearchSubmit}
+          autoComplete="off"
+        >
+          <button
+            type="button"
+            className={`ai-mode-btn ${isAiMode ? 'active' : ''}`}
+            onClick={() => setIsAiMode(!isAiMode)}
+            title={isAiMode ? 'AI Search active' : 'Normal Search active'}
+          >
+            {isAiMode ? '✨ AI' : '🔍'}
+          </button>
+          <input
+            type="search"
+            placeholder={isAiMode ? 'Ask AI: shoes under 2000...' : 'Search footwear...'}
+            aria-label="Search shoes"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button type="submit" className="nav-search-submit">
+            Go
+          </button>
+        </form>
+
+        {/* Mobile Slide-Down Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="mobile-nav-drawer">
+            <ul className="mobile-nav-links">
+              <li>
+                <Link to="/" className={location.pathname === '/' ? 'active' : ''}>
+                  🏠 Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/men" className={location.pathname === '/men' ? 'active' : ''}>
+                  👞 Men's Collection
+                </Link>
+              </li>
+              <li>
+                <Link to="/women" className={location.pathname === '/women' ? 'active' : ''}>
+                  👠 Women's Collection
+                </Link>
+              </li>
+              <li>
+                <Link to="/kids" className={location.pathname === '/kids' ? 'active' : ''}>
+                  👟 Kids' Collection
+                </Link>
+              </li>
+              <li>
+                <Link to="/wishlist" className={location.pathname === '/wishlist' ? 'active' : ''}>
+                  ❤️ Wishlist
+                </Link>
+              </li>
+              <li>
+                <Link to="/cart" className={location.pathname === '/cart' ? 'active' : ''}>
+                  🛒 Shopping Cart ({cartCount || 0})
+                </Link>
+              </li>
+            </ul>
+
+            <div className="mobile-nav-footer">
+              {!user ? (
+                <div className="mobile-nav-auth">
+                  <Link to="/login" className="mobile-auth-outline">
+                    Sign In
+                  </Link>
+                  <button
+                    type="button"
+                    className="mobile-auth-solid"
+                    onClick={() => navigate('/login?mode=register')}
+                  >
+                    Create Account
+                  </button>
+                </div>
+              ) : (
+                <div className="mobile-nav-auth">
+                  <Link to="/account" className="mobile-auth-outline">
+                    👤 {user.name ? user.name.split(' ')[0] : 'My Account'}
+                  </Link>
+                  <button
+                    type="button"
+                    className="mobile-auth-danger"
+                    onClick={() => {
+                      onLogout();
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </nav>
+    </header>
   );
 }
